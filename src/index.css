@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-cream: #F8F4EC;
+  --color-cream-soft: #EFE9DD;
+  --color-cream-pure: #FDFBF7;
+  --color-crimson: #B81D28;
+  --color-bordeaux: #720D15;
+  --color-ink: #171010;
+  --color-ink-muted: #635553;
+}
+
+html {
+  background-color: #F8F4EC;
+  color: #171010;
+  font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #F8F4EC;
+  color: #171010;
+  overflow-x: clip;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button {
+    cursor: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EFE9DD;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #B81D28;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #720D15;
+}
+
+/* Smooth hover text roll transition */
+.text-roll-wrapper {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.text-roll-primary,
+.text-roll-secondary {
+  display: block;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.text-roll-secondary {
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+
+.group:hover .text-roll-primary,
+.group\/row:hover .text-roll-primary {
+  transform: translateY(-100%);
+}
+
+.group:hover .text-roll-secondary,
+.group\/row:hover .text-roll-secondary {
+  transform: translateY(-100%);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
